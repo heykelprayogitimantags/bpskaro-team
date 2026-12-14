@@ -1,0 +1,13 @@
+<svg width="1440" height="320" viewBox="0 0 1440 320" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+  <!-- Mount Sinabung & Mount Sibayak layered silhouette -->
+  <path
+    d="M0 320L0 235L110 198L215 224L340 132C362 116 385 116 408 134L515 215L635 162L760 220L895 104C920 82 948 82 972 106L1105 218L1240 152L1355 206L1440 176V320H0Z"
+    fill="currentColor"
+    fill-opacity="0.06"
+  />
+  <path
+    d="M0 320L0 264L165 228L295 256L460 184L610 245L775 186L935 248L1085 178L1245 236L1440 202V320H0Z"
+    fill="currentColor"
+    fill-opacity="0.09"
+  />
+</svg>

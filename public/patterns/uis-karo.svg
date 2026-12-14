@@ -1,0 +1,11 @@
+<svg width="160" height="160" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Subtle geometric Uis Karo inspired motif -->
+  <g opacity="0.22" stroke="currentColor" stroke-width="1.2">
+    <path d="M80 8L152 80L80 152L8 80L80 8Z" />
+    <path d="M80 28L132 80L80 132L28 80L80 28Z" />
+    <path d="M80 48L112 80L80 112L48 80L80 48Z" />
+    <circle cx="80" cy="80" r="8" />
+    <path d="M0 80H28M132 80H160M80 0V28M80 132V160" />
+    <path d="M16 16L40 40M144 16L120 40M16 144L40 120M144 144L120 120" stroke-dasharray="3 3" />
+  </g>
+</svg>
