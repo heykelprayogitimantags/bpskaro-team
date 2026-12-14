@@ -14,6 +14,7 @@ import {
 import { ModeToggle } from "@/components/layout/ModeToggle";
 import { useMode } from "@/components/providers/ModeProvider";
 import { Badge } from "@/components/ui/Badge";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import { Button } from "@/components/ui/Button";
 
 export function HeroSection() {
@@ -124,6 +125,10 @@ export function HeroSection() {
             className="lg:col-span-5"
           >
             <div className="surface-card relative overflow-hidden rounded-3xl p-6 sm:p-7">
+              <div className="mb-5 flex items-center justify-center rounded-2xl border border-line bg-subtle/50 px-4 py-4">
+                <BrandLogo variant="full" />
+              </div>
+
               <div className="flex items-center justify-between border-b border-line pb-4">
                 <div>
                   <p className="font-mono text-[11px] uppercase tracking-wider text-fg-muted">

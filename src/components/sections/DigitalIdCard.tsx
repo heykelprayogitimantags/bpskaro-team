@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Check, Copy, MapPin, Printer, ShieldCheck } from "lucide-react";
 import { useMode } from "@/components/providers/ModeProvider";
 import { Badge } from "@/components/ui/Badge";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import { Button } from "@/components/ui/Button";
 import { MemberAvatar } from "@/components/ui/MemberAvatar";
 import type { Member } from "@/types";
@@ -32,14 +33,19 @@ export function DigitalIdCard({ member }: { member: Member }) {
           aria-hidden="true"
         />
 
-        <div className="mt-1 flex items-center justify-between border-b border-line pb-4">
-          <div>
-            <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-accent">
-              BPS Kabupaten Karo
-            </p>
-            <p className="text-xs font-semibold text-fg-secondary">
-              MagangHub Cohort ID Card
-            </p>
+        <div className="mt-1 flex items-center justify-between gap-2 border-b border-line pb-4">
+          <div className="flex items-center gap-2.5">
+            <div className="rounded-lg border border-line bg-subtle/70 px-2 py-1">
+              <BrandLogo variant="emblems" className="[&_img]:h-5" />
+            </div>
+            <div>
+              <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-accent">
+                BPS Karo · MHB 1211
+              </p>
+              <p className="text-[11px] font-semibold text-fg-secondary">
+                Cohort ID Card
+              </p>
+            </div>
           </div>
           <Badge variant="accent">
             <ShieldCheck className="h-3 w-3" />

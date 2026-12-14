@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import {
   Camera,
@@ -39,6 +40,11 @@ export default function MemoriesPage() {
     "Semua" | MemoryPhoto["category"]
   >("Semua");
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [failedUrls, setFailedUrls] = useState<Record<string, boolean>>({});
+
+  const markFailed = (url: string) => {
+    setFailedUrls((prev) => (prev[url] ? prev : { ...prev, [url]: true }));
+  };
 
   const filteredPhotos =
     selectedCategory === "Semua"
@@ -196,11 +202,28 @@ export default function MemoriesPage() {
                 photo.span === "tall" && "sm:row-span-2"
               )}
             >
-              {/* Subtle Mountain Overlay */}
-              <div
-                className="pointer-events-none absolute inset-0 bg-uis-pattern opacity-10"
-                aria-hidden="true"
-              />
+              {/* Real Memory Photo (when imageUrl is provided) */}
+              {photo.imageUrl && !failedUrls[photo.imageUrl] ? (
+                <>
+                  <Image
+                    src={photo.imageUrl}
+                    alt={photo.title}
+                    fill
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    onError={() => markFailed(photo.imageUrl as string)}
+                  />
+                  <div
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/35 to-black/35"
+                    aria-hidden="true"
+                  />
+                </>
+              ) : (
+                <div
+                  className="pointer-events-none absolute inset-0 bg-uis-pattern opacity-10"
+                  aria-hidden="true"
+                />
+              )}
 
               <div className="relative flex items-center justify-between gap-2">
                 <span className="rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-semibold backdrop-blur-sm">
@@ -239,11 +262,28 @@ export default function MemoriesPage() {
           >
             <div
               className={cn(
-                "relative flex h-64 sm:h-80 flex-col justify-between p-6 bg-gradient-to-br",
+                "relative flex h-72 sm:h-96 flex-col justify-between overflow-hidden p-6 bg-gradient-to-br",
                 paletteGradients[activePhoto.palette]
               )}
             >
-              <div className="flex items-center justify-between">
+              {activePhoto.imageUrl && !failedUrls[activePhoto.imageUrl] && (
+                <>
+                  <Image
+                    src={activePhoto.imageUrl}
+                    alt={activePhoto.title}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 768px) 100vw, 672px"
+                    onError={() => markFailed(activePhoto.imageUrl as string)}
+                  />
+                  <div
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/25 to-black/40"
+                    aria-hidden="true"
+                  />
+                </>
+              )}
+
+              <div className="relative flex items-center justify-between">
                 <span className="rounded-full bg-white/15 px-3 py-1 text-xs font-semibold backdrop-blur-sm">
                   {activePhoto.category} · {activePhoto.date}
                 </span>
@@ -257,7 +297,7 @@ export default function MemoriesPage() {
                 </button>
               </div>
 
-              <div>
+              <div className="relative">
                 <p className="inline-flex items-center gap-1.5 text-xs text-white/80">
                   <MapPin className="h-3.5 w-3.5" />
                   {activePhoto.location}

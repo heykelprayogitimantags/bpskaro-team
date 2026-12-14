@@ -3,9 +3,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { BarChart3, Menu, Search, X } from "lucide-react";
+import { Menu, Search, X } from "lucide-react";
 import { ModeToggle } from "@/components/layout/ModeToggle";
 import { useMode } from "@/components/providers/ModeProvider";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import { cn } from "@/lib/utils";
 
 const navLinks = [
@@ -28,16 +29,16 @@ export function Navbar() {
   return (
     <header className="glass-nav sticky top-0 z-40 w-full no-print">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Link href="/" className="flex items-center gap-2.5 group">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-accent text-white shadow-sm transition-transform group-hover:scale-105">
-            <BarChart3 className="h-5 w-5" />
+        <Link href="/" className="flex items-center gap-3 group">
+          <div className="flex items-center justify-center rounded-xl border border-line bg-surface/90 px-2.5 py-1.5 shadow-sm transition-transform group-hover:scale-[1.02]">
+            <BrandLogo variant="emblems" />
           </div>
           <div className="flex flex-col">
             <span className="text-sm font-extrabold tracking-tight text-fg leading-none">
               MagangHub <span className="text-accent">BPS Karo</span>
             </span>
             <span className="text-[11px] font-medium text-fg-muted mt-0.5">
-              {isOfficial ? "Official Showcase" : "After-Hours Yearbook"}
+              {isOfficial ? "Official Showcase · MHB 1211" : "After-Hours · MHB 1211"}
             </span>
           </div>
         </Link>

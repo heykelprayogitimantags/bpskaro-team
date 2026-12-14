@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { BarChart3, MapPin } from "lucide-react";
+import { MapPin } from "lucide-react";
 import { useMode } from "@/components/providers/ModeProvider";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 
 export function Footer() {
   const { isOfficial } = useMode();
@@ -12,11 +13,9 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-8 md:grid-cols-3">
           <div className="space-y-3">
-            <div className="flex items-center gap-2.5">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent text-white">
-                <BarChart3 className="h-4 w-4" />
-              </div>
-              <span className="font-bold text-fg">
+            <div className="flex flex-col items-start gap-2.5">
+              <BrandLogo variant="full" className="[&_img]:h-12 sm:[&_img]:h-14" />
+              <span className="text-sm font-bold text-fg">
                 MagangHub BPS Kabupaten Karo
               </span>
             </div>
