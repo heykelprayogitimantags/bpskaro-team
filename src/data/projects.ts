@@ -126,7 +126,7 @@ export const projects: Project[] = [
       "cecilia-br-perangin-angin",
       "bagus-santoso-pinem",
       "sinta-marito-sinaga",
-      "melisa-anggraini-purba",
+      "erica-mentari-br-purba",
     ],
     coverAccent: "blue",
   },
@@ -182,7 +182,7 @@ export const projects: Project[] = [
       { label: "Arsip Terindeks", value: "100% Terkatalog" },
     ],
     contributorSlugs: [
-      "melisa-anggraini-purba",
+      "erica-mentari-br-purba",
       "ilham-ramadhan-kembaren",
       "grace-natalia-perangin-angin",
       "aikel-doanta-s-depari",
