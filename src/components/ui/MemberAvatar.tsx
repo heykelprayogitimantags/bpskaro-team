@@ -42,6 +42,10 @@ const divisionGradients: Record<
     official: "from-[#334155] to-[#005B9F]",
     afterHours: "from-amber-500 to-rose-500",
   },
+  "Subbagian Umum (Pengelolaan BMN)": {
+    official: "from-[#334155] to-[#0284C7]",
+    afterHours: "from-indigo-500 to-amber-500",
+  },
   Umum: {
     official: "from-[#334155] to-[#005B9F]",
     afterHours: "from-violet-500 to-pink-500",

@@ -153,7 +153,7 @@ export const projects: Project[] = [
       { label: "Kecamatan", value: "Tigapanah, Berastagi, Merek" },
     ],
     contributorSlugs: [
-      "kevin-yohanes-barus",
+      "aditya-secchal-suranta-tarigan",
       "alya-zahra-nasution",
       "gelnesia-pricilia-br-purba",
     ],

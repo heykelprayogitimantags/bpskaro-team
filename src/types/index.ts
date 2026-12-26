@@ -9,6 +9,7 @@ export type BPSDivision =
   | "Neraca & Analisis"
   | "Humas & Diseminasi Statistik"
   | "Subbagian Umum (Keuangan)"
+  | "Subbagian Umum (Pengelolaan BMN)"
   | "Umum";
 
 export interface SocialLinks {
